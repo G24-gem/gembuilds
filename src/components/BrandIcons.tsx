@@ -9,6 +9,7 @@ import {
   siReact,
   siSupabase,
   siTypescript,
+  siWhatsapp,
   siX,
 } from 'simple-icons';
 import { AudioWaveform, Database, FileText, Mail } from 'lucide-react';
@@ -212,12 +213,25 @@ export function XIcon({ size = 14, className = '', decorative = false }: IconPro
   );
 }
 
+export function WhatsAppIcon({ size = 15, className = '', decorative = false }: IconProps) {
+  return (
+    <SimpleIconSvg
+      path={siWhatsapp.path}
+      title="WhatsApp"
+      color="currentColor"
+      size={size}
+      className={className}
+      decorative={decorative}
+    />
+  );
+}
+
 export function SocialIcon({
   name,
   size = 15,
   className = '',
 }: {
-  name: 'github' | 'linkedin' | 'x' | 'resume' | 'email' | 'audio';
+  name: 'github' | 'linkedin' | 'x' | 'resume' | 'email' | 'audio' | 'whatsapp';
   size?: number;
   className?: string;
 }) {
@@ -228,6 +242,8 @@ export function SocialIcon({
       return <LinkedInIcon size={size} monochrome className={className} decorative />;
     case 'x':
       return <XIcon size={Math.max(12, size - 1)} className={className} decorative />;
+    case 'whatsapp':
+      return <WhatsAppIcon size={size} className={className} decorative />;
     case 'resume':
       return <FileText size={size} strokeWidth={1.75} aria-hidden="true" className={className} />;
     case 'email':

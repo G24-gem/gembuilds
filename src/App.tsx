@@ -22,6 +22,7 @@ import { AsciiDog } from './components/AsciiDog';
 import { SocialIcon } from './components/BrandIcons';
 import { CinematicArrow } from './components/CinematicLink';
 import { StackMarquee } from './components/StackMarquee';
+import { ResumeModal } from './components/ResumeModal';
 
 interface SavedNote {
   name: string;
@@ -39,8 +40,10 @@ export default function App() {
     }
   });
   const [openProject, setOpenProject] = useState<string | null>(null);
+  const [openInsights, setOpenInsights] = useState<string | null>(null);
   const [showMoreProjects, setShowMoreProjects] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [resumeOpen, setResumeOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [noteOpen, setNoteOpen] = useState(false);
   const [noteForm, setNoteForm] = useState({ name: '', contact: '', message: '' });
@@ -177,6 +180,10 @@ export default function App() {
     setOpenProject((prev) => (prev === index ? null : index));
   };
 
+  const toggleInsights = (index: string) => {
+    setOpenInsights((prev) => (prev === index ? null : index));
+  };
+
   const visibleProjects = resolveVisibleProjects(WORK, MORE_WORK, showMoreProjects);
   const activeTheme = getThemeById(theme);
 
@@ -283,7 +290,7 @@ export default function App() {
                 link.isResume
                   ? (e) => {
                       e.preventDefault();
-                      handleCopyEmail(`Copied ${PROFILE.email} — ask for latest CV`);
+                      setResumeOpen(true);
                     }
                   : undefined
               }
@@ -319,6 +326,7 @@ export default function App() {
           <div className="border-t border-[var(--border)]">
             {visibleProjects.map((project) => {
               const isOpen = openProject === project.index;
+              const isInsightsOpen = openInsights === project.index;
               return (
                 <article
                   key={project.index}
@@ -375,6 +383,94 @@ export default function App() {
                     {project.stack}
                   </p>
 
+                  {project.insights && (
+                    <div className="mt-2.5 pl-8">
+                      <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[13px] leading-[1.5]">
+                        <span className="font-medium tabular-nums text-[var(--ink)]">
+                          {project.insights.summary.visitorsValue}
+                        </span>
+                        <span className="text-[var(--muted)]">
+                          {project.insights.summary.visitorsLabel}
+                        </span>
+                        <span aria-hidden="true" className="text-[var(--subtle)]">
+                          ·
+                        </span>
+                        <span className="font-medium tabular-nums text-[var(--ink)]">
+                          {project.insights.summary.actionsValue}
+                        </span>
+                        <span className="text-[var(--muted)]">
+                          {project.insights.summary.actionsLabel}
+                        </span>
+                        <span aria-hidden="true" className="text-[var(--subtle)]">
+                          ·
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => toggleInsights(project.index)}
+                          aria-expanded={isInsightsOpen}
+                          className="group inline-flex cursor-pointer items-center gap-1 rounded-sm font-medium text-[var(--ink)] transition-colors duration-200 hover:text-[var(--accent)] focus:outline-none focus-visible:ring-1 focus-visible:ring-[var(--accent)]"
+                        >
+                          <span className="underline decoration-[var(--underline)] underline-offset-4 transition-colors duration-200 group-hover:decoration-[var(--accent)]">
+                            Insights
+                          </span>
+                          {isInsightsOpen ? (
+                            <ArrowUp
+                              size={12.5}
+                              strokeWidth={1.9}
+                              aria-hidden="true"
+                              className="text-[var(--muted)] transition-colors duration-200 group-hover:text-[var(--accent)]"
+                            />
+                          ) : (
+                            <ArrowDown
+                              size={12.5}
+                              strokeWidth={1.9}
+                              aria-hidden="true"
+                              className="text-[var(--muted)] transition-colors duration-200 group-hover:text-[var(--accent)]"
+                            />
+                          )}
+                        </button>
+                      </div>
+
+                      <div className="accordion-content" data-open={isInsightsOpen ? 'true' : 'false'}>
+                        <div className="accordion-inner">
+                          <div className="mt-4 pt-1">
+                            <p className="m-0 mb-1.5 text-[11px] font-medium uppercase tracking-[0.08em] text-[var(--muted)]">
+                              {project.insights.snapshotLabel}
+                            </p>
+                            <div className="divide-y divide-[var(--border)]">
+                              {project.insights.metrics.map((metric) => (
+                                <div
+                                  key={metric.label}
+                                  className="flex items-baseline justify-between gap-4 py-2.5 text-[13px]"
+                                >
+                                  <div className="min-w-0 leading-[1.45]">
+                                    <span className="text-[var(--muted)]">{metric.label}</span>
+                                    {metric.sublabel && (
+                                      <>
+                                        {' '}
+                                        <span className="text-[var(--subtle)]">
+                                          {metric.sublabel}
+                                        </span>
+                                      </>
+                                    )}
+                                  </div>
+                                  <div className="flex shrink-0 items-baseline gap-2 font-medium tabular-nums">
+                                    <span className="text-[var(--ink)]">{metric.value}</span>
+                                    {metric.delta && (
+                                      <span className="text-[11.5px] font-normal text-[var(--subtle)]">
+                                        {metric.delta}
+                                      </span>
+                                    )}
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
                   {/* Smooth inline accordion */}
                   <div className="accordion-content" data-open={isOpen ? 'true' : 'false'}>
                     <div className="accordion-inner">
@@ -428,7 +524,7 @@ export default function App() {
         </section>
 
         {/* ================================================================
-         * 3. STACK (SEAMLESS INFINITE HORIZONTAL MARQUEE — REAL LOGOS)
+         * 3. STACK (SEAMLESS INFINITE HORIZONTAL MARQUEE, REAL LOGOS)
          * ================================================================ */}
         <section id="stack" data-reveal="out" aria-labelledby="stack-title" className="mt-20">
           <div className="mb-3 flex items-baseline justify-between gap-4">
@@ -570,13 +666,8 @@ export default function App() {
             </a>
             <a
               href={PROFILE.bookCallUrl}
-              onClick={(e) => {
-                if (PROFILE.bookCallUrl === '#contact') {
-                  e.preventDefault();
-                  setNoteOpen(true);
-                  setNoteSubmitted(false);
-                }
-              }}
+              target="_blank"
+              rel="noopener noreferrer"
               className="cinematic-link inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[var(--border)] bg-[var(--bg)] px-5 py-2.5 text-[13px] font-medium text-[var(--ink)] transition-all duration-200 hover:border-[var(--ink)] hover:bg-[var(--surface)] active:scale-[0.98] focus:outline-none focus-visible:ring-1 focus-visible:ring-[var(--accent)]"
             >
               <span>Book a call</span>
@@ -584,11 +675,11 @@ export default function App() {
             </a>
             <a
               href={PROFILE.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={(e) => {
-                if (PROFILE.resumeUrl === '#resume') {
-                  e.preventDefault();
-                  handleCopyEmail(`Copied ${PROFILE.email} — ask for latest CV`);
-                }
+                e.preventDefault();
+                setResumeOpen(true);
               }}
               className="cinematic-link cinematic-underline inline-flex items-center gap-1.5 whitespace-nowrap px-1 text-[13px] font-medium text-[var(--ink)] focus:outline-none focus-visible:ring-1 focus-visible:ring-[var(--accent)]"
             >
@@ -627,7 +718,7 @@ export default function App() {
                   {noteSubmitted ? (
                     <div className="flex flex-col gap-2 text-[13px] text-[var(--ink)] sm:flex-row sm:items-center sm:justify-between">
                       <p className="m-0 leading-[1.6]">
-                        Note saved locally ({savedNotesCount} total). Thanks for reaching out — you
+                        Note saved locally ({savedNotesCount} total). Thanks for reaching out. You
                         can also email{' '}
                         <button
                           type="button"
@@ -773,6 +864,8 @@ export default function App() {
           <span>© 2026 Gem Akinbo</span>
         </footer>
       </main>
+
+      <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
 
       {/* Non-intrusive bottom toast for copy/note feedback */}
       <div

@@ -90,7 +90,7 @@ export function AsciiDog() {
       onClick={handlePet}
       onMouseEnter={() => setIsExcited(true)}
       onMouseLeave={() => setIsExcited(false)}
-      aria-label="Animated ASCII dog — click to pet"
+      aria-label="Animated ASCII dog, click to pet"
       title="Woof! Click to pet"
       data-testid="ascii-dog"
       data-blinking={isBlinking ? 'true' : 'false'}

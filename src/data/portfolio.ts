@@ -19,6 +19,24 @@ export interface NavLinkItem {
   isResume?: boolean;
 }
 
+export interface ProjectInsightMetric {
+  label: string;
+  sublabel?: string;
+  value: string;
+  delta?: string;
+}
+
+export interface ProjectInsights {
+  summary: {
+    visitorsValue: string;
+    visitorsLabel: string;
+    actionsValue: string;
+    actionsLabel: string;
+  };
+  snapshotLabel: string;
+  metrics: ProjectInsightMetric[];
+}
+
 export interface ProjectItem {
   index: string;
   name: string;
@@ -26,6 +44,7 @@ export interface ProjectItem {
   href: string;
   description: string;
   stack: string;
+  insights?: ProjectInsights;
   details: {
     problem: string;
     contribution: string;
@@ -69,7 +88,7 @@ export interface ContactLinkItem {
   label: string;
   value: string;
   href: string;
-  icon: 'email' | 'github' | 'linkedin' | 'x';
+  icon: 'email' | 'github' | 'linkedin' | 'x' | 'whatsapp';
   isCopyEmail?: boolean;
   external?: boolean;
 }
@@ -156,26 +175,40 @@ export const PROFILE = {
   name: 'Gem Akinbo',
   greeting: "Hi, I'm Gem Akinbo.",
   subtitle: 'Backend Engineer · Nigeria',
-  email: 'hello@gemakinbo.dev',
-  githubUrl: 'https://github.com/gemakinbo',
-  linkedinUrl: 'https://linkedin.com/in/gemakinbo',
+  email: 'gemakinbo68@gmail.com',
+  whatsapp: '+234 916 774 6480',
+  whatsappUrl: 'https://wa.me/2349167746480',
+  githubUrl: 'https://github.com/G24-gem',
+  linkedinUrl: 'https://www.linkedin.com/in/gem-akinbo-0aa166359/',
   xHandle: '@Gem_Akinbo',
   xUrl: 'https://x.com/Gem_Akinbo',
-  bookCallUrl: '#contact',
-  resumeUrl: '#resume',
+  bookCallUrl: 'https://cal.com/gem-akinbo',
+  resumeUrl: '/assets/aistudio/Gem_Akinbo_CV__2__88bd92ef.pdf',
+  resumeFilename: 'Gem_Akinbo_CV.pdf',
   intro: {
     lead: 'I love building cool stuff, breaking things, and figuring out how they work.',
-    body: "I'm a backend engineer who builds complete, working products—from scalable APIs and relational databases to the infrastructure behind them.",
+    body: "I'm a backend engineer who builds complete, working products, from scalable APIs and relational databases to the infrastructure behind them.",
     extraPrefix: "I'm also ",
     circledWord: 'systems-minded',
     extraSuffix:
-      ' — I care about first-principles engineering, writing about what I learn, and shipping useful software.',
+      '. I care about first-principles engineering, writing about what I learn, and shipping useful software.',
   },
   navLinks: [
-    { label: 'GitHub', href: 'https://github.com/gemakinbo', external: true, icon: 'github' },
-    { label: 'LinkedIn', href: 'https://linkedin.com/in/gemakinbo', external: true, icon: 'linkedin' },
+    { label: 'GitHub', href: 'https://github.com/G24-gem', external: true, icon: 'github' },
+    {
+      label: 'LinkedIn',
+      href: 'https://www.linkedin.com/in/gem-akinbo-0aa166359/',
+      external: true,
+      icon: 'linkedin',
+    },
     { label: 'X', href: 'https://x.com/Gem_Akinbo', external: true, icon: 'x' },
-    { label: 'Resume', href: '#resume', external: false, icon: 'resume', isResume: true },
+    {
+      label: 'Resume',
+      href: '/assets/aistudio/Gem_Akinbo_CV__2__88bd92ef.pdf',
+      external: true,
+      icon: 'resume',
+      isResume: true,
+    },
   ] as NavLinkItem[],
 };
 
@@ -188,13 +221,34 @@ export const WORK: ProjectItem[] = [
     description:
       'Campus navigation web app that helps FUTA students find buildings, offices, and lecture halls.',
     stack: 'React · Supabase · OpenStreetMap · Leaflet',
+    insights: {
+      summary: {
+        visitorsValue: '1.2k+',
+        visitorsLabel: 'monthly visitors',
+        actionsValue: '25k+',
+        actionsLabel: 'actions',
+      },
+      snapshotLabel: '30-DAY SNAPSHOT',
+      metrics: [
+        { label: 'Unique visitors', value: '1,212', delta: '+27%' },
+        { label: 'Visits', value: '5,810', delta: '+244%' },
+        { label: 'Page views', value: '9,586', delta: '+140%' },
+        {
+          label: 'In-app actions',
+          sublabel: '(taps, searches, directions)',
+          value: '25,996',
+        },
+        { label: 'Avg. session', value: '5 min' },
+        { label: 'Device split', value: '91% mobile · 9% desktop' },
+      ],
+    },
     details: {
       problem:
         'Navigating a large university campus is difficult for new students and visitors searching for specific lecture halls, offices, and local spots.',
       contribution:
         'Architected the relational backend schema, Supabase integration, and campus waypoint data flow.',
       notes:
-        'Metrics pending final confirmation: ~600+ mapped waypoints and ~10,000+ page views.',
+        'Covers ~600+ mapped campus waypoints across lecture halls, offices, and student spots.',
     },
   },
   {
@@ -235,7 +289,7 @@ export const WORK: ProjectItem[] = [
     status: 'Editable',
     href: '',
     description:
-      'Editable placeholder project — functionality and technical details to be confirmed.',
+      'Editable placeholder project, with functionality and technical details to be confirmed.',
     stack: 'TBD',
     details: {
       problem: 'Placeholder: Describe the problem Click-n-Send solves once finalized.',
@@ -278,14 +332,14 @@ export const STACK_ITEMS: StackItem[] = [
 export const EDUCATION: EducationItem[] = [
   {
     level: 'Secondary · Junior & Senior',
-    period: '2019 – 2025',
+    period: '2019 - 2025',
     school: 'Secondary School (Editable)',
     credential: 'WAEC / NECO',
     current: false,
   },
   {
     level: 'Tertiary',
-    period: '2025 – 2030',
+    period: '2025 - 2030',
     school: 'Federal University of Technology, Akure',
     credential: 'Undergraduate · Computer Science (Editable)',
     current: true,
@@ -312,22 +366,29 @@ export const BEYOND_CODE: BeyondCodeItem[] = [
 export const CONTACT_LINKS: ContactLinkItem[] = [
   {
     label: 'Email',
-    value: 'hello@gemakinbo.dev',
-    href: 'mailto:hello@gemakinbo.dev',
+    value: 'gemakinbo68@gmail.com',
+    href: 'mailto:gemakinbo68@gmail.com',
     icon: 'email',
     isCopyEmail: true,
   },
   {
+    label: 'WhatsApp',
+    value: '+234 916 774 6480',
+    href: 'https://wa.me/2349167746480',
+    icon: 'whatsapp',
+    external: true,
+  },
+  {
     label: 'GitHub',
-    value: '@gemakinbo',
-    href: 'https://github.com/gemakinbo',
+    value: '@G24-gem',
+    href: 'https://github.com/G24-gem',
     icon: 'github',
     external: true,
   },
   {
     label: 'LinkedIn',
-    value: 'gemakinbo',
-    href: 'https://linkedin.com/in/gemakinbo',
+    value: 'gem-akinbo-0aa166359',
+    href: 'https://www.linkedin.com/in/gem-akinbo-0aa166359/',
     icon: 'linkedin',
     external: true,
   },
